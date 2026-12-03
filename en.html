@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ownroot — Local-first Markdown Notes with an AI Memory Vault</title>
+<meta name="description" content="Ownroot: your own local-first Markdown note app. Folder-as-vault, plain local files, zero server dependency, with a built-in AI long-term memory vault.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #141416; --panel: #1e1e22; --line: #2a2a30;
+    --text: #e8e6e3; --dim: #9a97a0;
+    --acc: #7c5cff; --acc2: #4ecdc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--acc2); text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(20,20,22,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .logo svg { width: 26px; height: 26px; }
+  nav .links a { color: var(--dim); margin-left: 22px; font-size: 14px; }
+  nav .links a:hover { color: var(--text); }
+
+  .hero { padding: 88px 0 64px; text-align: center; }
+  .hero h1 { font-size: 44px; letter-spacing: .5px; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero p.sub { margin: 18px auto 0; max-width: 640px; color: var(--dim); font-size: 17px; }
+  .cta { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--acc); color: #fff; box-shadow: 0 6px 22px rgba(124,92,255,.35); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .hero .meta { margin-top: 16px; color: var(--dim); font-size: 13px; }
+  .hero .meta span { margin: 0 10px; }
+
+  .shot-frame {
+    margin: 44px auto 0; max-width: 980px; text-align: left;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.5); overflow: hidden;
+  }
+  .shot-frame .bar {
+    display: flex; align-items: center; gap: 7px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); background: #19191d;
+  }
+  .shot-frame .bar i { width: 11px; height: 11px; border-radius: 50%; background: #33333b; }
+  .shot-frame .bar i:nth-child(1) { background: #ff5f57; }
+  .shot-frame .bar i:nth-child(2) { background: #febc2e; }
+  .shot-frame .bar i:nth-child(3) { background: #28c840; }
+  .shot-frame .bar span { margin-left: 10px; color: var(--dim); font-size: 12px; }
+  .shot-frame img { display: block; width: 100%; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  .sec-sub { color: var(--dim); margin-bottom: 34px; font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card h3 .ic { margin-right: 8px; }
+  .card p { color: var(--dim); font-size: 14px; }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel); box-shadow: 0 10px 34px rgba(0,0,0,.4);
+  }
+  .shots figcaption { color: var(--dim); font-size: 13.5px; margin-top: 10px; text-align: center; }
+  .shots b { color: var(--text); }
+
+  .steps { counter-reset: st; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .step::before {
+    counter-increment: st; content: counter(st);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color: #fff;
+    font-weight: 700; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 16px; margin-bottom: 6px; }
+  .step p { color: var(--dim); font-size: 14px; }
+  .step code, .card code, .faq code {
+    background: #26262c; border: 1px solid var(--line); border-radius: 5px;
+    padding: 1px 7px; font-size: 13px; color: var(--acc2);
+  }
+
+  .ai-box {
+    background: linear-gradient(135deg, rgba(124,92,255,.12), rgba(78,205,196,.08));
+    border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin-top: 8px;
+  }
+  .ai-box h3 { font-size: 18px; margin-bottom: 10px; }
+  .ai-box ul { color: var(--dim); font-size: 14.5px; padding-left: 20px; }
+  .ai-box li { margin: 6px 0; }
+
+  .faq { max-width: 760px; }
+  .faq details {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 10px;
+  }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--text); }
+  .faq details p { color: var(--dim); font-size: 14px; margin-top: 8px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--dim); }
+  @media (max-width: 640px) { .hero h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e1e1e"/><path d="M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" stroke="#7c5cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      Ownroot
+    </a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#shots">UI</a>
+      <a href="#ai">AI Memory</a>
+      <a href="#faq">FAQ</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="index.html">中文</a>
+      <a href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">Download</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Your notes, <em>rooted on your own disk</em></h1>
+    <p class="sub">Ownroot is a local-first Markdown note app: a folder is your vault, everything is plain local files, zero server dependency — plus a built-in long-term memory vault your AI can read and write.</p>
+    <div class="cta">
+      <a class="btn primary" id="dl-btn" href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">All releases</a>
+    </div>
+    <p class="meta"><span id="dl-meta">Windows 10/11</span>·<span>Portable build available</span>·<span>Data stays 100% on your machine</span></p>
+
+    <div class="shot-frame">
+      <div class="bar"><i></i><i></i><i></i><span>Ownroot — Welcome.md</span></div>
+      <img src="assets/site-hero.png" alt="Ownroot main window: editor, backlinks, file tree and live preview">
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What it is</h2>
+    <p class="sec-sub">Your own note app that hands your data to no one. All code written from scratch — not built on any existing note app.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="ic">📁</span>Folder is the vault</h3><p>Point it at a plain folder of standard Markdown + images. Switch apps, switch machines, sync via any cloud drive — your data stays portable.</p></div>
+      <div class="card"><h3><span class="ic">🔍</span>Hybrid search</h3><p>SQLite FTS5 full-text + local vector semantics, fused with RRF ranking. Supports <code>-"excluded terms"</code>. Zero network, zero API cost.</p></div>
+      <div class="card"><h3><span class="ic">🧩</span>Obsidian compatible</h3><p>Uses <code>[[wikilinks]]</code>, frontmatter, templates and daily-note config. Open your Obsidian vault directly — no lock-in, either direction.</p></div>
+      <div class="card"><h3><span class="ic">📄</span>Export</h3><p>One-click PDF export, or export the whole vault as a self-contained static site — share it with anyone, nothing to install.</p></div>
+      <div class="card"><h3><span class="ic">🧭</span>Outline &amp; graph</h3><p>An outline drawer that follows your cursor with click-to-jump, and a graph view of your vault's note network.</p></div>
+      <div class="card"><h3><span class="ic">🛡️</span>Trust &amp; safety gates</h3><p>Vaults require explicit trust, external links go through a gate, and a secret-placeholder mechanism keeps keys out of your notes.</p></div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <h2>The interface</h2>
+    <p class="sec-sub">All screenshots are real (vault contents are demo data).</p>
+    <div class="shots">
+      <figure>
+        <img src="assets/site-search.png" alt="Full-text search with keyword highlights and excerpts">
+        <figcaption><b>Full-text search</b> — type to search, hits highlighted with excerpts</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/site-outline.png" alt="Outline drawer with live preview">
+        <figcaption><b>Outline drawer</b> — auto-highlights your current section, click to jump</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2>AI Memory Vault: the part that's different</h2>
+    <p class="sec-sub">The vault's "memory" is structured Markdown — readable and writable by AI, auditable by you.</p>
+    <div class="shots" style="margin-bottom:20px">
+      <figure>
+        <img src="assets/site-mem.png" alt="AI memory panel: profile slots, breakpoint, type-colored memory entries">
+        <figcaption><b>Memory panel</b> — profile, breakpoints, per-entry sources and type colors, fully auditable</figcaption>
+      </figure>
+    </div>
+    <div class="ai-box">
+      <h3>Wire your vault into an AI's memory with one sentence</h3>
+      <ul>
+        <li><b>memory_wake</b>: breakpoint, todos, profile and relevant recalls — the AI picks up where you left off, every session</li>
+        <li><b>Source tags &amp; approval gate</b>: auto-captured memories enter a pending queue first; nothing becomes permanent without your sign-off</li>
+        <li><b>Standard MCP</b>: 15 tools exposed via MCP server for Claude / CodeBuddy / WorkBuddy and any MCP client</li>
+        <li><b>Local vectors</b>: Ollama bge-m3 embeddings — semantic search never leaves your machine</li>
+        <li><b>Handoff</b>: checkpoints let you switch sessions, models, even machines without losing context</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>Three steps to start</h2>
+    <div class="steps">
+      <div class="step"><h3>Install</h3><p>Download <a href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">Ownroot-Setup</a> and run it (D: drive recommended), or grab the portable build.</p></div>
+      <div class="step"><h3>Pick an empty folder as your vault</h3><p>On first launch, point it at an empty folder (e.g. <code>D:\OwnrootVault</code>) — it scaffolds the structure and an <code>AGENTS.md</code> handbook.</p></div>
+      <div class="step"><h3>Connect your AI (optional)</h3><p>Click "Connect to AI" in the app, then tell your AI: <code>connect D:\OwnrootVault as your memory</code>. Restart the session and it's wired.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details open>
+        <summary>Is my data uploaded anywhere?</summary>
+        <p>No. Ownroot has no accounts and no servers. Notes and memories live in the local folder you choose. Search and embeddings run entirely on your machine.</p>
+      </details>
+      <details>
+        <summary>How does it relate to Obsidian?</summary>
+        <p>Compatible, not a replacement: it uses <code>[[wikilinks]]</code>, frontmatter, templates and daily-note formats, opens Obsidian vaults directly, and imports/exports both ways. All code is written from scratch.</p>
+      </details>
+      <details>
+        <summary>Will the AI memory vault hoard my stuff?</summary>
+        <p>Auto-captured memories land in a pending queue first and only enter the permanent layer after you approve them. Every entry carries a source tag and can be deleted or edited anytime.</p>
+      </details>
+      <details>
+        <summary>Will uninstalling lose my notes?</summary>
+        <p>No. The uninstaller removes only the app. Your vault, memory layer and settings stay where they are.</p>
+      </details>
+      <details>
+        <summary>Free or paid?</summary>
+        <p>Version 0.1.x is fully free. A Pro license (one-time purchase) may come later — the free edition will always remain fully usable.</p>
+      </details>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Ownroot · Local-first · Your data, your rules · <a href="changelog.html">Changelog</a> · <a href="https://github.com/aerf69" target="_blank">GitHub</a></p>
+  <p style="margin-top:6px">© 2026 Ownroot · ownroot.cn</p>
+</footer>
+
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var isWin = /Windows NT/i.test(ua);
+  var isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
+  var btn = document.getElementById('dl-btn');
+  var meta = document.getElementById('dl-meta');
+
+  if (!isWin) {
+    btn.textContent = isMobile ? 'Windows only for now · Watch for updates' : 'View on GitHub Releases';
+    btn.href = 'https://github.com/aerf69/ownroot-dist/releases';
+    meta.textContent = isMobile ? 'Mobile version planned · Watch the repo to be notified' : 'Currently supported: Windows 10/11';
+    return;
+  }
+
+  fetch('https://api.github.com/repos/aerf69/ownroot-dist/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var exe = null;
+      for (var i = 0; i < rel.assets.length; i++) {
+        if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; break; }
+      }
+      if (exe && exe.browser_download_url) {
+        btn.href = exe.browser_download_url;
+        var mb = (exe.size / 1048576).toFixed(0);
+        meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + mb + ' MB · Data stays 100% local';
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+
+</body>
+</html>

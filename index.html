@@ -134,6 +134,8 @@
       <a href="#shots">界面</a>
       <a href="#ai">AI 记忆</a>
       <a href="#faq">FAQ</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="en.html">EN</a>
       <a href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">下载</a>
     </div>
   </div>
@@ -144,10 +146,10 @@
     <h1>你的笔记，<em>扎根在你自己的盘上</em></h1>
     <p class="sub">Ownroot 是一个本地优先的 Markdown 笔记软件：文件夹即库、纯本地文件、零服务依赖，还自带一个 AI 能读能写的长期记忆仓。</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">下载 Windows 安装包</a>
+      <a class="btn primary" id="dl-btn" href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">下载 Windows 安装包</a>
       <a class="btn ghost" href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">全部版本</a>
     </div>
-    <p class="meta"><span>Windows 10/11</span>·<span>免安装绿色版同样提供</span>·<span>数据 100% 在本机</span></p>
+    <p class="meta"><span id="dl-meta">Windows 10/11</span>·<span>免安装绿色版同样提供</span>·<span>数据 100% 在本机</span></p>
 
     <div class="shot-frame">
       <div class="bar"><i></i><i></i><i></i><span>Ownroot — 欢迎.md</span></div>
@@ -241,9 +243,49 @@
 </div>
 
 <footer>
-  <p>Ownroot · 本地优先 · 数据做主 · <a href="https://github.com/aerf69" target="_blank">GitHub</a></p>
+  <p>Ownroot · 本地优先 · 数据做主 · <a href="changelog.html">更新日志</a> · <a href="https://github.com/aerf69" target="_blank">GitHub</a></p>
   <p style="margin-top:6px">© 2026 Ownroot · ownroot.cn</p>
 </footer>
+
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var isWin = /Windows NT/i.test(ua);
+  var isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
+  var btn = document.getElementById('dl-btn');
+  var meta = document.getElementById('dl-meta');
+
+  // 非 Windows 访客：不给误导性的下载按钮，改引导 Watch 仓库
+  if (!isWin) {
+    btn.textContent = isMobile ? '暂只支持 Windows · Watch 获取上新通知' : '前往 GitHub Releases';
+    btn.href = 'https://github.com/aerf69/ownroot-dist/releases';
+    meta.textContent = isMobile ? '移动版在计划中 · Watch 仓库可第一时间收到通知' : '当前支持平台：Windows 10/11（其他平台视需求排期）';
+    return;
+  }
+
+  // Windows 访客：拉最新 Release，直接挂 exe 直链并显示版本与体积
+  fetch('https://api.github.com/repos/aerf69/ownroot-dist/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var exe = null;
+      for (var i = 0; i < rel.assets.length; i++) {
+        if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; break; }
+      }
+      if (exe && exe.browser_download_url) {
+        btn.href = exe.browser_download_url;
+        var mb = (exe.size / 1048576).toFixed(0);
+        meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + mb + ' MB · 数据 100% 在本机';
+      }
+    })
+    .catch(function () { /* API 不通时保持 releases/latest 兜底链接 */ });
+})();
+</script>
+
+<!-- 轻量统计（启用方法）：到 https://dash.cloudflare.com 注册并添加 ownroot.cn，
+     开启 Web Analytics 后把下面注释解开、TOKEN 换成你的 Token 即可。免费、无 Cookie、隐私友好。
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TOKEN"}'></script>
+-->
 
 </body>
 </html>

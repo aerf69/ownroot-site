@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更新日志 — Ownroot</title>
+<meta name="description" content="Ownroot 更新日志：本地优先 Markdown 笔记 + AI 记忆仓的每个版本变化。ownroot.cn">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #141416; --panel: #1e1e22; --line: #2a2a30;
+    --text: #e8e6e3; --dim: #9a97a0;
+    --acc: #7c5cff; --acc2: #4ecdc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; line-height: 1.7; }
+  a { color: var(--acc2); text-decoration: none; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(20,20,22,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .logo svg { width: 26px; height: 26px; }
+  nav .links a { color: var(--dim); margin-left: 22px; font-size: 14px; }
+  nav .links a:hover { color: var(--text); }
+  h1 { font-size: 30px; padding: 44px 0 6px; }
+  .sub { color: var(--dim); font-size: 15px; margin-bottom: 34px; }
+  .ver { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; }
+  .ver .head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ver h2 { font-size: 20px; }
+  .ver .tag { background: rgba(124,92,255,.16); color: var(--acc); font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 12px; }
+  .ver .date { color: var(--dim); font-size: 13px; }
+  .ver ul { color: var(--dim); font-size: 14.5px; padding-left: 22px; }
+  .ver li { margin: 5px 0; }
+  .ver li b { color: var(--text); }
+  .ver code { background: #26262c; border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; font-size: 13px; color: var(--acc2); }
+  .plan { color: var(--dim); font-size: 14px; margin: 30px 0 40px; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e1e1e"/><path d="M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" stroke="#7c5cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      Ownroot
+    </a>
+    <div class="links">
+      <a href="index.html">首页</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="en.html">EN</a>
+      <a href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">下载</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>更新日志</h1>
+  <p class="sub">每个版本都从这里可下载：<a href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">GitHub Releases</a></p>
+
+  <div class="ver">
+    <div class="head">
+      <h2>v0.1.0</h2>
+      <span class="tag">首个公开版本</span>
+      <span class="date">2026-12-03</span>
+    </div>
+    <ul>
+      <li><b>本地优先笔记</b>：文件夹即库，标准 Markdown + 图片，零服务依赖，换软件换电脑数据通用</li>
+      <li><b>混合检索</b>：SQLite FTS5 全文 + 本地向量语义，RRF 融合排序，支持排除词，检索零联网</li>
+      <li><b>双链与图谱</b>：<code>[[双链]]</code> 语法，反向链接面板，实体图谱；兼容 Obsidian 库格式</li>
+      <li><b>大纲抽屉</b>：光标所在小节自动高亮，点击直达</li>
+      <li><b>AI 长期记忆仓</b>：结构化 Markdown 记忆层，MCP 15 个工具接入任意 AI 客户端，memory_wake 开场唤醒，待审闸门 + 来源标记，本地 Ollama 向量</li>
+      <li><b>导出</b>：一键 PDF，整库导出为自包含静态站点</li>
+      <li><b>安全</b>：库信任门、外链闸门、密钥占位符机制</li>
+      <li><b>分发</b>：Windows 安装包（NSIS）+ 免安装绿色版，官网 ownroot.cn 上线</li>
+    </ul>
+  </div>
+
+  <p class="plan">路线图：插件机制、更多平台适配（开发中，不承诺时间）。<br>历史备注：项目早期曾以 OwnNote 为名内部开发，v0.1.0 起更名 Ownroot 并完成数据目录自动迁移。</p>
+</div>
+
+<footer>
+  <p>Ownroot · 本地优先 · 数据做主 · <a href="index.html">首页</a> · <a href="https://github.com/aerf69" target="_blank">GitHub</a></p>
+  <p style="margin-top:6px">© 2026 Ownroot · ownroot.cn</p>
+</footer>
+
+</body>
+</html>
