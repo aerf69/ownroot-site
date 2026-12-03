@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ownroot — Local-first Markdown Notes with an AI Memory Vault</title>
 <meta name="description" content="Ownroot: your own local-first Markdown note app. Folder-as-vault, plain local files, zero server dependency, with a built-in AI long-term memory vault.">
+<meta property="og:title" content="Ownroot — Local-first Markdown Notes with an AI Memory Vault">
+<meta property="og:description" content="Folder-as-vault, plain local files, zero server dependency, with a built-in AI memory vault. Your notes, rooted on your own disk.">
+<meta property="og:image" content="https://ownroot.cn/assets/og-card.png">
+<meta property="og:url" content="https://ownroot.cn/en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ownroot">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ownroot — Local-first Markdown Notes with an AI Memory Vault">
+<meta name="twitter:description" content="Folder-as-vault, plain local files, zero server dependency, with a built-in AI memory vault.">
+<meta name="twitter:image" content="https://ownroot.cn/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -63,6 +75,8 @@
   .shot-frame .bar i:nth-child(3) { background: #28c840; }
   .shot-frame .bar span { margin-left: 10px; color: var(--dim); font-size: 12px; }
   .shot-frame img { display: block; width: 100%; }
+  .shot-frame video { display: block; width: 100%; }
+  .video-cap { color: var(--dim); font-size: 13px; text-align: center; margin-top: 12px; }
 
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 26px; margin-bottom: 8px; }
@@ -155,6 +169,12 @@
       <div class="bar"><i></i><i></i><i></i><span>Ownroot — Welcome.md</span></div>
       <img src="assets/site-hero.png" alt="Ownroot main window: editor, backlinks, file tree and live preview">
     </div>
+
+    <div class="shot-frame" style="margin-top:26px">
+      <div class="bar"><i></i><i></i><i></i><span>Ownroot in 30 seconds</span></div>
+      <video controls preload="none" poster="assets/ad-poster.jpg" playsinline src="assets/ad-30s.mp4"></video>
+    </div>
+    <p class="video-cap">🎬 See Ownroot in 30 seconds (with sound)</p>
   </div>
 
   <section id="features">
@@ -175,11 +195,11 @@
     <p class="sec-sub">All screenshots are real (vault contents are demo data).</p>
     <div class="shots">
       <figure>
-        <img src="assets/site-search.png" alt="Full-text search with keyword highlights and excerpts">
+        <img src="assets/site-search.png" alt="Full-text search with keyword highlights and excerpts" loading="lazy" decoding="async">
         <figcaption><b>Full-text search</b> — type to search, hits highlighted with excerpts</figcaption>
       </figure>
       <figure>
-        <img src="assets/site-outline.png" alt="Outline drawer with live preview">
+        <img src="assets/site-outline.png" alt="Outline drawer with live preview" loading="lazy" decoding="async">
         <figcaption><b>Outline drawer</b> — auto-highlights your current section, click to jump</figcaption>
       </figure>
     </div>
@@ -190,7 +210,7 @@
     <p class="sec-sub">The vault's "memory" is structured Markdown — readable and writable by AI, auditable by you.</p>
     <div class="shots" style="margin-bottom:20px">
       <figure>
-        <img src="assets/site-mem.png" alt="AI memory panel: profile slots, breakpoint, type-colored memory entries">
+        <img src="assets/site-mem.png" alt="AI memory panel: profile slots, breakpoint, type-colored memory entries" loading="lazy" decoding="async">
         <figcaption><b>Memory panel</b> — profile, breakpoints, per-entry sources and type colors, fully auditable</figcaption>
       </figure>
     </div>

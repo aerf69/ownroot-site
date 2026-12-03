@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ownroot — 本地优先的 Markdown 笔记 + AI 记忆仓</title>
 <meta name="description" content="Ownroot：自己的本地 Markdown 笔记软件。文件夹即库，纯本地文件，自带 AI 长期记忆仓，零服务依赖。ownroot.cn">
+<meta property="og:title" content="Ownroot — 本地优先的 Markdown 笔记 + AI 记忆仓">
+<meta property="og:description" content="文件夹即库、纯本地文件、零服务依赖，自带 AI 能读能写的长期记忆仓。你的笔记，扎根在你自己的盘上。">
+<meta property="og:image" content="https://ownroot.cn/assets/og-card.png">
+<meta property="og:url" content="https://ownroot.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ownroot">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ownroot — 本地优先的 Markdown 笔记 + AI 记忆仓">
+<meta name="twitter:description" content="文件夹即库、纯本地文件、零服务依赖，自带 AI 长期记忆仓。">
+<meta name="twitter:image" content="https://ownroot.cn/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -63,6 +74,8 @@
   .shot-frame .bar i:nth-child(3) { background: #28c840; }
   .shot-frame .bar span { margin-left: 10px; color: var(--dim); font-size: 12px; }
   .shot-frame img { display: block; width: 100%; }
+  .shot-frame video { display: block; width: 100%; }
+  .video-cap { color: var(--dim); font-size: 13px; text-align: center; margin-top: 12px; }
 
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 26px; margin-bottom: 8px; }
@@ -155,6 +168,12 @@
       <div class="bar"><i></i><i></i><i></i><span>Ownroot — 欢迎.md</span></div>
       <img src="assets/site-hero.png" alt="Ownroot 主界面：编辑器、双链反向链接、文件树与实时预览">
     </div>
+
+    <div class="shot-frame" style="margin-top:26px">
+      <div class="bar"><i></i><i></i><i></i><span>Ownroot 宣传片 · 30 秒</span></div>
+      <video controls preload="none" poster="assets/ad-poster.jpg" playsinline src="assets/ad-30s.mp4"></video>
+    </div>
+    <p class="video-cap">🎬 30 秒看懂 Ownroot：断网之夜，数据在你自己手里（点击播放，含音效）</p>
   </div>
 
   <section id="features">
@@ -175,11 +194,11 @@
     <p class="sec-sub">下面全部是软件的真实截图（库内容为演示数据）。</p>
     <div class="shots">
       <figure>
-        <img src="assets/site-search.png" alt="全文检索：关键词高亮与摘录">
+        <img src="assets/site-search.png" alt="全文检索：关键词高亮与摘录" loading="lazy" decoding="async">
         <figcaption><b>全文检索</b> —— 输入即搜，命中词高亮、给摘录片段</figcaption>
       </figure>
       <figure>
-        <img src="assets/site-outline.png" alt="大纲抽屉与实时预览">
+        <img src="assets/site-outline.png" alt="大纲抽屉与实时预览" loading="lazy" decoding="async">
         <figcaption><b>大纲抽屉</b> —— 光标所在小节自动高亮，点一下直达</figcaption>
       </figure>
     </div>
@@ -190,7 +209,7 @@
     <p class="sec-sub">库里的「记忆仓」是一堆结构化 Markdown——AI 能读、能写、你能审计。</p>
     <div class="shots" style="margin-bottom:20px">
       <figure>
-        <img src="assets/site-mem.png" alt="AI 记忆面板：画像槽位、断点、按类型着色的记忆条目">
+        <img src="assets/site-mem.png" alt="AI 记忆面板：画像槽位、断点、按类型着色的记忆条目" loading="lazy" decoding="async">
         <figcaption><b>记忆面板</b> —— 画像、断点、逐条来源与类型着色，全部可审计</figcaption>
       </figure>
     </div>
