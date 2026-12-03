@@ -292,5 +292,16 @@
 })();
 </script>
 
+<script>
+// Retry broken images once (CDN/ISP transient 404 or bad cache): bust cache and reload
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (img && img.tagName === 'IMG' && !img.dataset.retried && img.src.indexOf('assets/') !== -1) {
+    img.dataset.retried = '1';
+    img.src = img.src.split('?')[0] + '?r=' + Date.now();
+  }
+}, true);
+</script>
+
 </body>
 </html>
