@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ownroot — 本地优先的 Markdown 笔记 + AI 记忆仓</title>
+<meta name="description" content="Ownroot：自己的本地 Markdown 笔记软件。文件夹即库，纯本地文件，自带 AI 长期记忆仓，零服务依赖。ownroot.cn">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #141416; --panel: #1e1e22; --line: #2a2a30;
+    --text: #e8e6e3; --dim: #9a97a0;
+    --acc: #7c5cff; --acc2: #4ecdc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--acc2); text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(20,20,22,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .logo svg { width: 26px; height: 26px; }
+  nav .links a { color: var(--dim); margin-left: 22px; font-size: 14px; }
+  nav .links a:hover { color: var(--text); }
+
+  .hero { padding: 88px 0 64px; text-align: center; }
+  .hero h1 { font-size: 44px; letter-spacing: 1px; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero p.sub { margin: 18px auto 0; max-width: 620px; color: var(--dim); font-size: 17px; }
+  .cta { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--acc); color: #fff; box-shadow: 0 6px 22px rgba(124,92,255,.35); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .hero .meta { margin-top: 16px; color: var(--dim); font-size: 13px; }
+  .hero .meta span { margin: 0 10px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  .sec-sub { color: var(--dim); margin-bottom: 34px; font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card h3 .ic { margin-right: 8px; }
+  .card p { color: var(--dim); font-size: 14px; }
+
+  .steps { counter-reset: st; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .step::before {
+    counter-increment: st; content: counter(st);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color: #fff;
+    font-weight: 700; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 16px; margin-bottom: 6px; }
+  .step p { color: var(--dim); font-size: 14px; }
+  .step code, .card code {
+    background: #26262c; border: 1px solid var(--line); border-radius: 5px;
+    padding: 1px 7px; font-size: 13px; color: var(--acc2);
+  }
+
+  .ai-box {
+    background: linear-gradient(135deg, rgba(124,92,255,.12), rgba(78,205,196,.08));
+    border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin-top: 8px;
+  }
+  .ai-box h3 { font-size: 18px; margin-bottom: 10px; }
+  .ai-box ul { color: var(--dim); font-size: 14.5px; padding-left: 20px; }
+  .ai-box li { margin: 6px 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--dim); }
+  @media (max-width: 640px) { .hero h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e1e1e"/><path d="M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" stroke="#7c5cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      Ownroot
+    </a>
+    <div class="links">
+      <a href="#features">功能</a>
+      <a href="#ai">AI 记忆</a>
+      <a href="#start">快速开始</a>
+      <a href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">下载</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>你的笔记，<em>扎根在你自己的盘上</em></h1>
+    <p class="sub">Ownroot 是一个本地优先的 Markdown 笔记软件：文件夹即库、纯本地文件、零服务依赖，还自带一个 AI 能读能写的长期记忆仓。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">下载 Windows 安装包</a>
+      <a class="btn ghost" href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">全部版本</a>
+    </div>
+    <p class="meta"><span>Windows 10/11</span>·<span>免安装绿色版同样提供</span>·<span>数据 100% 在本机</span></p>
+  </div>
+
+  <section id="features">
+    <h2>它是什么</h2>
+    <p class="sec-sub">一个自己的、不把数据交给任何人的笔记软件。代码全部从零编写，不基于任何现有笔记软件。</p>
+    <div class="grid">
+      <div class="card"><h3><span class="ic">📁</span>文件夹即库</h3><p>指向一个普通文件夹就能用，里面全是标准 Markdown + 图片。换软件、换电脑、网盘同步，数据永远是通用的。</p></div>
+      <div class="card"><h3><span class="ic">🔍</span>混合检索</h3><p>SQLite FTS5 全文 + 本地向量语义，RRF 融合排序，支持 <code>-"排除词"</code>。检索零联网、零 API 费。</p></div>
+      <div class="card"><h3><span class="ic">🧩</span>Obsidian 兼容</h3><p>沿用 <code>[[双链]]</code>、frontmatter、模板与日记配置；互相导入导出，不是孤岛。</p></div>
+      <div class="card"><h3><span class="ic">📄</span>导出</h3><p>一键导出 PDF，或把整个库导出成自包含静态站点，发给别人不用装任何东西。</p></div>
+      <div class="card"><h3><span class="ic">🌙</span>轻快可控</h3><p>Electron 单窗口多标签，大纲抽屉、实体图谱、相关笔记，该有的编辑体验都有。</p></div>
+      <div class="card"><h3><span class="ic">🛡️</span>信任门与安全闸门</h3><p>库要显式信任、外链有闸门、密钥占位符机制——细节见仓库内安全文档。</p></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2>AI 记忆仓：它最不一样的部分</h2>
+    <p class="sec-sub">库里的「记忆仓」是一堆结构化 Markdown——AI 能读、能写、你能审计。</p>
+    <div class="ai-box">
+      <h3>把 D:\OwnrootVault 接成 AI 的记忆，只需要一句话</h3>
+      <ul>
+        <li><b>memory_wake 开场唤醒</b>：断点、待办、身份画像、相关召回，AI 每次开场自动接上上次进度</li>
+        <li><b>来源标记与审批闸门</b>：自动采集的记忆先进待审队列，人放行才进正式记忆层</li>
+        <li><b>MCP 标准接入</b>：15 个工具通过 MCP 服务器接给 Claude / CodeBuddy / WorkBuddy 等任意客户端</li>
+        <li><b>本地向量</b>：Ollama bge-m3 嵌入，语义检索不出本机</li>
+        <li><b>断点交接</b>：checkpoint / handoff 让换会话、换模型、换机器都能无缝继续</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>三步开始</h2>
+    <div class="steps">
+      <div class="step"><h3>安装</h3><p>下载 <a href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">Ownroot-Setup</a> 双击安装（建议装到 D 盘），或用免安装绿色版。</p></div>
+      <div class="step"><h3>选一个空文件夹当库</h3><p>首次启动指向一个空文件夹（建议 <code>D:\OwnrootVault</code>），它会自动建好目录结构和 <code>AGENTS.md</code> 说明书。</p></div>
+      <div class="step"><h3>接给 AI（可选）</h3><p>在应用里点「接给 AI」，然后对 AI 说一句 <code>把 D:\OwnrootVault 接成你的记忆</code>，重启会话即可。</p></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Ownroot · 本地优先 · 数据做主 · <a href="https://github.com/aerf69" target="_blank">GitHub</a></p>
+  <p style="margin-top:6px">© 2026 Ownroot · ownroot.cn</p>
+</footer>
+
+</body>
+</html>
