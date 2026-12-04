@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>插件商城 — Ownroot</title>
+<meta name="description" content="Ownroot 官方插件商城：本地优先的笔记增强工具，官方自写、免费下载、零联网。ownroot.cn/plugins.html">
+<meta property="og:title" content="插件商城 — Ownroot">
+<meta property="og:description" content="官方自写的 Ownroot 插件：每日启动、库体检、标签索引。本地运行，不联网，不上传。">
+<meta property="og:image" content="https://ownroot.cn/assets/og-card.png">
+<meta property="og:url" content="https://ownroot.cn/plugins.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ownroot">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ownroot.cn/assets/og-card.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231e1e1e'/%3E%3Cpath%20d='M16%2028V13'%20stroke='%237c5cff'%20stroke-width='2.2'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M16%2014C13%2012%209%209%208%205c4%200%207%202%208%205zm0%200c2-3%205-5%208-6%200%204-2%207-5%208z'%20fill='%237c5cff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #141416; --panel: #1e1e22; --line: #2a2a30;
+    --text: #e8e6e3; --dim: #9a97a0;
+    --acc: #7c5cff; --acc2: #4ecdc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; line-height: 1.7; }
+  a { color: var(--acc2); text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(20,20,22,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .logo svg { width: 26px; height: 26px; }
+  nav .links a { color: var(--dim); margin-left: 22px; font-size: 14px; }
+  nav .links a:hover { color: var(--text); }
+  nav .links a.on { color: var(--acc); }
+
+  .hero { padding: 72px 0 44px; }
+  .hero h1 { font-size: 38px; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero .sub { margin-top: 14px; max-width: 680px; color: var(--dim); font-size: 16px; }
+  .badges { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .badges span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; color: var(--dim); font-size: 12.5px; }
+  .badges b { color: var(--acc2); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 8px 0 44px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; display: flex; flex-direction: column; }
+  .card:hover { border-color: #3a3555; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card .ic { width: 40px; height: 40px; border-radius: 10px; background: rgba(124,92,255,.14); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .price { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 11px; }
+  .price.free { background: rgba(78,205,196,.12); color: var(--acc2); }
+  .price.paid { background: rgba(124,92,255,.16); color: var(--acc); }
+  .card h2 { font-size: 18px; margin-top: 16px; }
+  .card .ver { color: var(--dim); font-size: 12px; font-weight: 400; margin-left: 6px; }
+  .card .desc { color: var(--dim); font-size: 14px; margin-top: 8px; flex: 1; }
+  .card .meta { color: var(--dim); font-size: 12px; margin-top: 14px; }
+  .card .acts { display: flex; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-block; padding: 9px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--acc); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: #26262c; }
+
+  details { border-top: 1px solid var(--line); padding: 6px 0 0; margin-top: 14px; }
+  summary { cursor: pointer; color: var(--acc2); font-size: 13px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '▸ '; }
+  details[open] summary::before { content: '▾ '; }
+  .detail { color: var(--dim); font-size: 13px; margin-top: 10px; }
+  .detail b { color: var(--text); }
+  .detail ul { padding-left: 18px; margin: 6px 0; }
+  .detail code { background: #26262c; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 12px; color: var(--acc2); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 24px; margin-bottom: 8px; }
+  section .lead { color: var(--dim); margin-bottom: 22px; font-size: 15px; }
+  .doc { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 14px; }
+  .doc h3 { font-size: 16px; margin-bottom: 6px; }
+  .doc p, .doc li { color: var(--dim); font-size: 14px; }
+  .doc ul { padding-left: 20px; }
+  .doc code { background: #26262c; border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; font-size: 12.5px; color: var(--acc2); }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--dim); }
+  @media (max-width: 640px) { .hero h1 { font-size: 30px; } nav .links a { margin-left: 12px; font-size: 12px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e1e1e"/><path d="M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" stroke="#7c5cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      Ownroot
+    </a>
+    <div class="links">
+      <a href="index.html">首页</a>
+      <a href="plugins.html" class="on">插件商城</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="en.html">EN</a>
+      <a href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">下载</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>插件商城 · <em>给笔记加点附加值</em></h1>
+    <p class="sub">官方自写的小工具，下载即用。全部在本地跑：不联网、不上传、不改动软件本体。数据始终在你自己的盘上。</p>
+    <div class="badges">
+      <span><b>3</b> 款官方插件</span>
+      <span><b>100%</b> 本地运行</span>
+      <span><b>0</b> 依赖安装</span>
+      <span>需 Node.js 18+ 或 Ownroot 内置运行时</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section>
+    <h2>怎么装</h2>
+    <p class="lead">插件是普通文件夹，不是黑盒安装包——看得见源码，装得放心。</p>
+    <div class="doc">
+      <h3>三步上手</h3>
+      <ul>
+        <li>点上面的「下载」拿到 <code>.zip</code>，解压到任意目录（建议 <code>D:\Ownroot-Plugins\</code>）。</li>
+        <li>打开命令行，运行插件目录下的 <code>node 插件名.js 你的库路径</code>，具体命令见压缩包里的 <code>README.md</code>。</li>
+        <li>想卸载就直接删目录；插件生成的笔记留在库里，不会跟着消失。</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <h3>安全说明</h3>
+      <ul>
+        <li>官方插件全部 MIT 开源、零依赖、纯本地，只读或只往 <code>00-Inbox/</code> 写文件。</li>
+        <li>没有客户端遥测、没有联网动态广告、没有自我更新机制。</li>
+        <li>不叫「Obsidian 插件」，不冒充任何第三方官方出品；只处理你自己的 Markdown 文件。</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <h3>关于付费</h3>
+      <p>目前全部免费。商城的数据里已经为将来的付费插件预留了价格与授权字段，但现阶段不收钱、不做支付、不做授权校验。后续若有付费插件，会在这里明确标注价格与许可范围。</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Ownroot · 本地优先 · 数据做主 · <a href="index.html">首页</a> · <a href="https://github.com/aerf69" target="_blank">GitHub</a></p>
+  <p style="margin-top:6px">© 2026 Ownroot · ownroot.cn</p>
+</footer>
+
+<script>
+// 插件目录数据。字段与 plugins/<id>/manifest.json 一致，付费字段已预留（price / currency / paid / license）。
+var PLUGINS = [
+  {
+    id: 'daily-starter', name: '每日启动', version: '1.0.0', icon: '🌱', category: '效率',
+    description: '一键生成当天的日记、周记与复盘骨架，按 Ownroot 的文件夹即库约定落到 00-Inbox。',
+    price: 0, currency: 'CNY', paid: false, license: 'MIT',
+    size: '3.7 KB', files: 6,
+    detail: [
+      '生成三篇带 frontmatter 和双链的 Markdown：<b>日记 / 周记 / 复盘</b>。',
+      '同名文件自动跳过，不覆盖你已写过的内容；<code>--dry-run</code> 可先预览。',
+      '支持 <code>--date YYYY-MM-DD</code> 补写某一天，ISO 周数自动计算。'
+    ],
+    cmd: 'node daily-starter.js "D:\\OwnNoteVault" --dry-run'
+  },
+  {
+    id: 'vault-checkup', name: '库体检', version: '1.0.0', icon: '🩺', category: '整理',
+    description: '只读扫描笔记库，输出断链、同名文件、久未更新的 Markdown 体检报告。',
+    price: 0, currency: 'CNY', paid: false, license: 'MIT',
+    size: '3.0 KB', files: 2,
+    detail: [
+      '<b>断链</b>：按文件名匹配 <code>[[双链]]</code>，列出指向不存在笔记的引用及来源。',
+      '<b>同名</b>：不同目录下同名 .md 容易在双链里打架，提前揪出来。',
+      '<b>久未更新</b>：阈值默认 90 天，可用 <code>--stale-days</code> 调整；只读不改任何笔记。'
+    ],
+    cmd: 'node vault-checkup.js "D:\\OwnNoteVault" --stale-days 30'
+  },
+  {
+    id: 'tag-index', name: '标签索引', version: '1.0.0', icon: '🏷️', category: '整理',
+    description: '扫描全库 frontmatter 标签，生成一张按标签分组的 MOC 导航页，让标签可点可跳。',
+    price: 0, currency: 'CNY', paid: false, license: 'MIT',
+    size: '2.7 KB', files: 2,
+    detail: [
+      '读 <code>tags: [标签A, 标签B]</code>，按引用数排序生成标签地图。',
+      '每篇笔记以 <code>[[双链]]</code> 列出，点击直达；附相对路径便于核对。',
+      '默认写到 <code>10-Projects/标签索引.md</code>，可用 <code>--out</code> 改位置。'
+    ],
+    cmd: 'node tag-index.js "D:\\OwnNoteVault"'
+  }
+];
+
+(function render() {
+  var grid = document.getElementById('grid');
+  var html = '';
+  for (var i = 0; i < PLUGINS.length; i++) {
+    var p = PLUGINS[i];
+    var priceLabel = p.paid ? ('¥' + p.price) : '免费';
+    var priceCls = p.paid ? 'paid' : 'free';
+    var detail = '';
+    for (var j = 0; j < p.detail.length; j++) detail += '<li>' + p.detail[j] + '</li>';
+    html += '<article class="card">'
+      + '<div class="top"><div class="ic">' + p.icon + '</div><span class="price ' + priceCls + '">' + priceLabel + '</span></div>'
+      + '<h2>' + p.name + '<span class="ver">v' + p.version + ' · ' + p.category + '</span></h2>'
+      + '<p class="desc">' + p.description + '</p>'
+      + '<p class="meta">' + p.size + ' · ' + p.files + ' 个文件 · ' + p.license + ' · 本地运行</p>'
+      + '<div class="acts">'
+      + '<a class="btn primary" href="plugins/downloads/' + p.id + '.zip" download>下载</a>'
+      + '<a class="btn ghost" href="plugins/' + p.id + '/README.md" target="_blank">说明</a>'
+      + '</div>'
+      + '<details><summary>详情与用法</summary><div class="detail"><ul>' + detail + '</ul>'
+      + '<b>命令示例：</b><br><code>' + p.cmd.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</code></div></details>'
+      + '</article>';
+  }
+  grid.innerHTML = html;
+})();
+</script>
+
+</body>
+</html>

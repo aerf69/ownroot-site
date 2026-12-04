@@ -1,0 +1,15 @@
+{
+  "id": "tag-index",
+  "name": "标签索引",
+  "version": "1.0.0",
+  "author": "Ownroot 官方",
+  "description": "扫描全库 frontmatter 标签，生成一张按标签分组的 MOC 导航页，让标签真正可点、可跳。",
+  "category": "整理",
+  "price": 0,
+  "currency": "CNY",
+  "paid": false,
+  "engine": ">=0.1.0",
+  "platforms": ["windows"],
+  "entry": "tag-index.js",
+  "files": ["tag-index.js", "README.md"]
+}

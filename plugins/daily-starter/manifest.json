@@ -1,0 +1,15 @@
+{
+  "id": "daily-starter",
+  "name": "每日启动",
+  "version": "1.0.0",
+  "author": "Ownroot 官方",
+  "description": "一键生成当天的日记、周记与复盘骨架，按 Ownroot 的文件夹即库约定落到对应目录。",
+  "category": "效率",
+  "price": 0,
+  "currency": "CNY",
+  "paid": false,
+  "engine": ">=0.1.0",
+  "platforms": ["windows"],
+  "entry": "daily-starter.js",
+  "files": ["daily-starter.js", "README.md", "templates/daily.md", "templates/weekly.md", "templates/review.md"]
+}

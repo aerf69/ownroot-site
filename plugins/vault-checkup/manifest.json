@@ -1,0 +1,15 @@
+{
+  "id": "vault-checkup",
+  "name": "库体检",
+  "version": "1.0.0",
+  "author": "Ownroot 官方",
+  "description": "扫描笔记库，输出断链、孤儿笔记、同名文件、久未更新的 Markdown 体检报告。",
+  "category": "整理",
+  "price": 0,
+  "currency": "CNY",
+  "paid": false,
+  "engine": ">=0.1.0",
+  "platforms": ["windows"],
+  "entry": "vault-checkup.js",
+  "files": ["vault-checkup.js", "README.md"]
+}
