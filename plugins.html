@@ -35,6 +35,19 @@
   nav .links a.on { color: var(--acc); }
 
   .hero { padding: 72px 0 44px; }
+  .notice {
+    margin-top: 22px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--dim);
+    font-size: 13.5px;
+    line-height: 1.7;
+    max-width: 760px;
+  }
+  .notice code { color: var(--text); }
   .hero h1 { font-size: 38px; }
   .hero h1 em { font-style: normal; color: var(--acc); }
   .hero .sub { margin-top: 14px; max-width: 680px; color: var(--dim); font-size: 16px; }
@@ -105,6 +118,11 @@
   <div class="hero">
     <h1>插件商城 · <em>给笔记加点附加值</em></h1>
     <p class="sub">官方自写的小工具，下载即用。全部在本地跑：不联网、不上传、不改动软件本体。数据始终在你自己的盘上。</p>
+    <div class="notice">
+      <b>v0.1.2 起，工具搬进了软件里。</b>侧栏多了「◈ 工具箱」，工具装在库的 <code>.ownroot/plugins/</code>，
+      点一下就在本机跑，输出直接显示在面板里，不用开命令行。内置目录目前是空的 —— 第一个工具在做，
+      做好之前不摆占位内容。下面这三个包仍可手动放进库的 <code>.ownroot/plugins/</code> 使用。
+    </div>
     <div class="badges">
       <span><b>3</b> 款官方插件</span>
       <span><b>100%</b> 本地运行</span>
