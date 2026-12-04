@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="Ownroot — 本地优先的 Markdown 笔记 + AI 记忆仓">
 <meta name="twitter:description" content="文件夹即库、纯本地文件、零服务依赖，自带 AI 长期记忆仓。">
 <meta name="twitter:image" content="https://ownroot.cn/assets/og-card.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231e1e1e'/%3E%3Cpath%20d='M16%2028V13'%20stroke='%237c5cff'%20stroke-width='2.2'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M16%2014C13%2012%209%209%208%205c4%200%207%202%208%205zm0%200c2-3%205-5%208-6%200%204-2%207-5%208z'%20fill='%237c5cff'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #141416; --panel: #1e1e22; --line: #2a2a30;
@@ -158,9 +158,10 @@
     <p class="sub">Ownroot 是一个本地优先的 Markdown 笔记软件：文件夹即库、纯本地文件、零服务依赖，还自带一个 AI 能读能写的长期记忆仓。</p>
     <div class="cta">
       <a class="btn primary" id="dl-btn" href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">下载 Windows 安装包</a>
+      <a class="btn ghost" id="apk-btn" href="https://github.com/aerf69/ownroot-dist/releases/download/v0.1.0/Ownroot-0.1.0.apk">下载安卓版 APK</a>
       <a class="btn ghost" href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">全部版本</a>
     </div>
-    <p class="meta"><span id="dl-meta">Windows 10/11</span>·<span>免安装绿色版同样提供</span>·<span>数据 100% 在本机</span></p>
+    <p class="meta"><span id="dl-meta">Windows 10/11 · 安卓 7.0+</span>·<span>免安装绿色版同样提供</span>·<span>数据 100% 在本机</span></p>
 
     <div class="shot-frame">
       <div class="bar"><i></i><i></i><i></i><span>Ownroot — 欢迎.md</span></div>
@@ -264,32 +265,45 @@
   var isWin = /Windows NT/i.test(ua);
   var isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
   var btn = document.getElementById('dl-btn');
+  var apkBtn = document.getElementById('apk-btn');
   var meta = document.getElementById('dl-meta');
+  var isAndroid = /Android/i.test(ua);
 
-  // 非 Windows 访客：不给误导性的下载按钮，改引导 Watch 仓库
-  if (!isWin) {
-    btn.textContent = isMobile ? '暂只支持 Windows · Watch 获取上新通知' : '前往 GitHub Releases';
-    btn.href = 'https://github.com/aerf69/ownroot-dist/releases';
-    meta.textContent = isMobile ? '移动版在计划中 · Watch 仓库可第一时间收到通知' : '当前支持平台：Windows 10/11（其他平台视需求排期）';
-    return;
-  }
-
-  // Windows 访客：拉最新 Release，直接挂 exe 直链并显示版本与体积
+  // 拉最新 Release，给 Windows/安卓访客分别挂上直链与版本体积
   fetch('https://api.github.com/repos/aerf69/ownroot-dist/releases/latest')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
-      var exe = null;
+      var exe = null, apk = null;
       for (var i = 0; i < rel.assets.length; i++) {
-        if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; break; }
+        if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; }
+        if (/\.apk$/i.test(rel.assets[i].name)) { apk = rel.assets[i]; }
+      }
+      if (apk && apkBtn && apk.browser_download_url) {
+        apkBtn.href = apk.browser_download_url;
+      }
+      if (isAndroid) {
+        btn.textContent = '下载安卓版 APK';
+        btn.href = apk && apk.browser_download_url ? apk.browser_download_url : 'https://github.com/aerf69/ownroot-dist/releases/latest';
+        if (apkBtn) apkBtn.style.display = 'none';
+        meta.textContent = apk ? 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + apk.name + ' · ' + (apk.size / 1048576).toFixed(0) + ' MB · Android 7.0+' : '安卓版下载 · 数据 100% 在本机';
+        return;
+      }
+      if (!isWin) {
+        btn.textContent = '前往 GitHub Releases';
+        btn.href = 'https://github.com/aerf69/ownroot-dist/releases';
+        meta.textContent = '当前支持平台：Windows 10/11、Android 7.0+';
+        return;
       }
       if (exe && exe.browser_download_url) {
         btn.href = exe.browser_download_url;
-        var mb = (exe.size / 1048576).toFixed(0);
-        meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + mb + ' MB · 数据 100% 在本机';
+        meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + (exe.size / 1048576).toFixed(0) + ' MB · 数据 100% 在本机';
       }
     })
-    .catch(function () { /* API 不通时保持 releases/latest 兜底链接 */ });
+    .catch(function () {
+      if (isAndroid) { btn.textContent = '下载安卓版 APK'; btn.href = 'https://github.com/aerf69/ownroot-dist/releases/latest'; if (apkBtn) apkBtn.style.display = 'none'; }
+      else if (!isWin) { btn.textContent = '前往 GitHub Releases'; btn.href = 'https://github.com/aerf69/ownroot-dist/releases'; }
+    });
 })();
 </script>
 

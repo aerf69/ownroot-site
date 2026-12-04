@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="Ownroot — Local-first Markdown Notes with an AI Memory Vault">
 <meta name="twitter:description" content="Folder-as-vault, plain local files, zero server dependency, with a built-in AI memory vault.">
 <meta name="twitter:image" content="https://ownroot.cn/assets/og-card.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M16 26c0-7 0-10 0-13m0 0c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z' stroke='%237c5cff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231e1e1e'/%3E%3Cpath%20d='M16%2028V13'%20stroke='%237c5cff'%20stroke-width='2.2'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M16%2014C13%2012%209%209%208%205c4%200%207%202%208%205zm0%200c2-3%205-5%208-6%200%204-2%207-5%208z'%20fill='%237c5cff'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #141416; --panel: #1e1e22; --line: #2a2a30;
@@ -159,9 +159,10 @@
     <p class="sub">Ownroot is a local-first Markdown note app: a folder is your vault, everything is plain local files, zero server dependency — plus a built-in long-term memory vault your AI can read and write.</p>
     <div class="cta">
       <a class="btn primary" id="dl-btn" href="https://github.com/aerf69/ownroot-dist/releases/latest" target="_blank">Download for Windows</a>
+      <a class="btn ghost" id="apk-btn" href="https://github.com/aerf69/ownroot-dist/releases/download/v0.1.0/Ownroot-0.1.0.apk">Download Android APK</a>
       <a class="btn ghost" href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">All releases</a>
     </div>
-    <p class="meta"><span id="dl-meta">Windows 10/11</span>·<span>Portable build available</span>·<span>Data stays 100% on your machine</span></p>
+    <p class="meta"><span id="dl-meta">Windows 10/11 · Android 7.0+</span>·<span>Portable build available</span>·<span>Data stays 100% on your machine</span></p>
 
     <div class="shot-frame">
       <div class="bar"><i></i><i></i><i></i><span>Ownroot — Welcome.md</span></div>
@@ -265,30 +266,42 @@
   var isWin = /Windows NT/i.test(ua);
   var isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
   var btn = document.getElementById('dl-btn');
+  var apkBtn = document.getElementById('apk-btn');
   var meta = document.getElementById('dl-meta');
-
-  if (!isWin) {
-    btn.textContent = isMobile ? 'Windows only for now · Watch for updates' : 'View on GitHub Releases';
-    btn.href = 'https://github.com/aerf69/ownroot-dist/releases';
-    meta.textContent = isMobile ? 'Mobile version planned · Watch the repo to be notified' : 'Currently supported: Windows 10/11';
-    return;
-  }
+  var isAndroid = /Android/i.test(ua);
 
   fetch('https://api.github.com/repos/aerf69/ownroot-dist/releases/latest')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
-      var exe = null;
+      var exe = null, apk = null;
       for (var i = 0; i < rel.assets.length; i++) {
-        if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; break; }
+        if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; }
+        if (/\.apk$/i.test(rel.assets[i].name)) { apk = rel.assets[i]; }
+      }
+      if (apk && apkBtn && apk.browser_download_url) apkBtn.href = apk.browser_download_url;
+      if (isAndroid) {
+        btn.textContent = 'Download Android APK';
+        btn.href = apk && apk.browser_download_url ? apk.browser_download_url : 'https://github.com/aerf69/ownroot-dist/releases/latest';
+        if (apkBtn) apkBtn.style.display = 'none';
+        meta.textContent = apk ? 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + apk.name + ' · ' + (apk.size / 1048576).toFixed(0) + ' MB · Android 7.0+' : 'Android download · Data stays 100% local';
+        return;
+      }
+      if (!isWin) {
+        btn.textContent = 'View on GitHub Releases';
+        btn.href = 'https://github.com/aerf69/ownroot-dist/releases';
+        meta.textContent = 'Supported: Windows 10/11, Android 7.0+';
+        return;
       }
       if (exe && exe.browser_download_url) {
         btn.href = exe.browser_download_url;
-        var mb = (exe.size / 1048576).toFixed(0);
-        meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + mb + ' MB · Data stays 100% local';
+        meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + (exe.size / 1048576).toFixed(0) + ' MB · Data stays 100% local';
       }
     })
-    .catch(function () {});
+    .catch(function () {
+      if (isAndroid) { btn.textContent = 'Download Android APK'; btn.href = 'https://github.com/aerf69/ownroot-dist/releases/latest'; if (apkBtn) apkBtn.style.display = 'none'; }
+      else if (!isWin) { btn.textContent = 'View on GitHub Releases'; btn.href = 'https://github.com/aerf69/ownroot-dist/releases'; }
+    });
 })();
 </script>
 
