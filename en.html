@@ -59,6 +59,10 @@
   .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); }
   .hero .meta { margin-top: 16px; color: var(--dim); font-size: 13px; }
   .hero .meta span { margin: 0 10px; }
+  .hero .dl-note { margin-top: 10px; color: var(--dim); font-size: 11.5px; line-height: 1.7; }
+  .hero .dl-note a { color: var(--acc); text-decoration: none; }
+  .hero .dl-note a:hover { text-decoration: underline; }
+  .hero .dl-note code { font-size: 11px; word-break: break-all; }
 
   .shot-frame {
     margin: 44px auto 0; max-width: 980px; text-align: left;
@@ -164,6 +168,7 @@
       <a class="btn ghost" href="https://github.com/aerf69/ownroot-dist/releases" target="_blank">All releases</a>
     </div>
     <p class="meta"><span id="dl-meta">Windows 10/11 · Android 7.0+</span>·<span>Portable build available</span>·<span>Data stays 100% on your machine</span></p>
+    <p class="dl-note" id="dl-note">Downloads are accelerated via ghfast.top in China; <a id="dl-direct" href="#" target="_blank" rel="noopener">direct from GitHub</a> as fallback. Checksum shown below.</p>
 
     <div class="shot-frame">
       <div class="bar"><i></i><i></i><i></i><span>Ownroot — Welcome.md</span></div>
@@ -269,7 +274,28 @@
   var btn = document.getElementById('dl-btn');
   var apkBtn = document.getElementById('apk-btn');
   var meta = document.getElementById('dl-meta');
+  var note = document.getElementById('dl-note');
+  var direct = document.getElementById('dl-direct');
   var isAndroid = /Android/i.test(ua);
+  var MIRROR = 'https://ghfast.top/';
+
+  function fast(url) {
+    return (url && /^https:\/\/github\.com\//i.test(url)) ? MIRROR + url : url;
+  }
+  function digestOf(a) {
+    var d = a && a.digest ? String(a.digest) : '';
+    return /^sha256:[0-9a-f]{64}$/i.test(d) ? d.slice(7) : '';
+  }
+  function setNote(asset) {
+    if (!note || !asset || !asset.browser_download_url) return;
+    var sha = digestOf(asset);
+    if (direct) direct.href = asset.browser_download_url;
+    var back = direct
+      ? '<a id="dl-direct" href="' + encodeURI(direct.href) + '" target="_blank" rel="noopener">direct from GitHub</a>'
+      : 'direct from GitHub';
+    note.innerHTML = 'Accelerated via ghfast.top in China · ' + back + ' as fallback'
+      + (sha ? ' · SHA256 <code>' + sha + '</code>' : '');
+  }
 
   fetch('https://api.github.com/repos/aerf69/ownroot-dist/releases/latest')
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -280,12 +306,13 @@
         if (/\.exe$/i.test(rel.assets[i].name)) { exe = rel.assets[i]; }
         if (/\.apk$/i.test(rel.assets[i].name)) { apk = rel.assets[i]; }
       }
-      if (apk && apkBtn && apk.browser_download_url) apkBtn.href = apk.browser_download_url;
+      if (apk && apkBtn && apk.browser_download_url) apkBtn.href = fast(apk.browser_download_url);
       if (isAndroid) {
         btn.textContent = 'Download Android APK';
-        btn.href = apk && apk.browser_download_url ? apk.browser_download_url : 'https://github.com/aerf69/ownroot-dist/releases/latest';
+        btn.href = apk && apk.browser_download_url ? fast(apk.browser_download_url) : 'https://github.com/aerf69/ownroot-dist/releases/latest';
         if (apkBtn) apkBtn.style.display = 'none';
         meta.textContent = apk ? 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + apk.name + ' · ' + (apk.size / 1048576).toFixed(0) + ' MB · Android 7.0+' : 'Android download · Data stays 100% local';
+        if (apk) setNote(apk);
         return;
       }
       if (!isWin) {
@@ -295,8 +322,9 @@
         return;
       }
       if (exe && exe.browser_download_url) {
-        btn.href = exe.browser_download_url;
+        btn.href = fast(exe.browser_download_url);
         meta.textContent = 'v' + String(rel.tag_name).replace(/^v/, '') + ' · ' + exe.name + ' · ' + (exe.size / 1048576).toFixed(0) + ' MB · Data stays 100% local';
+        setNote(exe);
       }
     })
     .catch(function () {
